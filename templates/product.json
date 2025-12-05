@@ -1,0 +1,54 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title_qB6EaQ": {
+          "type": "title",
+          "settings": {}
+        },
+        "description_WNiDPr": {
+          "type": "description",
+          "settings": {}
+        },
+        "price_B64TBh": {
+          "type": "price",
+          "settings": {}
+        },
+        "add_to_cart_TJ8dMC": {
+          "type": "add_to_cart",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_qB6EaQ",
+        "description_WNiDPr",
+        "price_B64TBh",
+        "add_to_cart_TJ8dMC"
+      ],
+      "settings": {}
+    },
+    "featured_collection_VqYzAB": {
+      "type": "featured-collection",
+      "name": "Featured Collection",
+      "settings": {
+        "collection": "ipods-1",
+        "products_to_show": 3,
+        "fc_title": "Featured Products"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_collection_VqYzAB"
+  ]
+}

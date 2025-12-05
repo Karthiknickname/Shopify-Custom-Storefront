@@ -1,0 +1,107 @@
+<header class="store-header">
+    
+        <div class="header">
+            <!-- Left: Logo -->
+            <div class="header-left">
+                <a href="{{ routes.root_url }}" class="logo-link">
+                    {% if shop.brand and shop.brand.logo %}
+                        <img
+                            src="{{ shop.brand.logo | image_url: width: 200 }}"
+                            width="{{ shop.brand.logo.width }}"
+                            height="{{ shop.brand.logo.height }}"
+                            alt="{{ shop.name }}"
+                            class="store-logo"
+                        >
+                    {% else %}
+                        <span>{{ shop.name }}</span>
+                    {% endif %}
+                </a>
+            </div>
+
+            <!-- Center: Navigation -->
+            <div class="header-center">
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        {% for link in linklists.main-menu.links %}
+                            <li>
+                                <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Right: Icons -->
+            <div class="header-right">
+                <div class="nav-link account-link" title="Account">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="8" r="4" stroke="#222" stroke-width="1.5" fill="none"/>
+                        <path d="M4 20c0-3.333 2.667-6 8-6s8 2.667 8 6" stroke="#222" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <a id ="header-cart-icon" class="nav-link cart-link" title="Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6h15l-1.5 9h-12z" stroke="#222" stroke-width="1.5" fill="none"/>
+                        <circle cx="9" cy="20" r="1.5" stroke="#222" stroke-width="1.5" fill="none"/>
+                        <circle cx="18" cy="20" r="1.5" stroke="#222" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+</header>
+
+<style>
+.store-header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 0.5rem 0;
+}
+
+.header {
+    font-family: 'Inter' Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2.5rem;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    border-radius: 0 0 1rem 1rem;
+    /* Nested CSS */
+    .container{
+        display: flex;
+        align-items:center;
+        justify-content:space-between;
+    }
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.store-logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.main-nav .nav-list {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #0070f3;
+}
+</style>

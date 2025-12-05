@@ -1,0 +1,9 @@
+{
+  "general": {
+    "search": "Search"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty"
+  }
+}

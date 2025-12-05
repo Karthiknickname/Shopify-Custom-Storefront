@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "background_image": "shopify://shop_images/tampons-and-sanitary-pads.jpg",
+        "hero_heading": "Welcome to pharmaausis",
+        "hero_subheading": "Discover the collection",
+        "hero_button_text": "Shop Now",
+        "hero_button_link": "shopify://collections",
+        "section_height": 600
+      }
+    },
+    "featured_collection_pEqDfR": {
+      "type": "featured-collection",
+      "name": "Featured Collection",
+      "settings": {
+        "collection": "ipods-1",
+        "products_to_show": 4,
+        "fc_title": "Featured Products"
+      }
+    },
+    "footer_QaMGQa": {
+      "type": "footer",
+      "blocks": {
+        "newsletter_GyMg3h": {
+          "type": "newsletter",
+          "settings": {}
+        },
+        "menu_9aCaYz": {
+          "type": "menu",
+          "settings": {
+            "menu_title": "Quick Links",
+            "menu_links": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter_GyMg3h",
+        "menu_9aCaYz"
+      ],
+      "name": "Footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection_pEqDfR",
+    "footer_QaMGQa"
+  ]
+}

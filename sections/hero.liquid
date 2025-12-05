@@ -1,0 +1,116 @@
+{% stylesheet %}
+.hero-section {
+    background-size: cover;
+    background-position: center;
+}
+/* .hero-overlay {
+    background-color: rgba(255, 255, 255, 0.7);
+} */
+
+.hero-content {
+    text-align: center;
+    margin: 0 auto;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    max-width: 285px;
+}
+
+.hero-heading {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.hero-subheading {
+    font-size: 1.25rem;
+    margin-bottom: 32px;
+    color: #555;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #0077ff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.hero-button:hover {
+    background: #005fcc;
+}
+{% endstylesheet %}
+
+
+<section class="hero-section"
+    style="
+        height: {{ section.settings.section_height }}px;
+        background-image: url('{{ section.settings.background_image | image_url: width: 1800 }}');
+    "
+>
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1 class="hero-heading">{{ section.settings.hero_heading }}</h1>
+            <p class="hero-subheading">{{ section.settings.hero_subheading }}</p>
+            <a href="{{ section.settings.hero_button_link }}" class="hero-button">
+                {{ section.settings.hero_button_text }}
+            </a>    
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Hero Section",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Background Image"
+        },
+        {
+            "type": "text",
+            "id": "hero_heading",
+            "label": "Heading",
+            "default": "Welcome to Our Store"
+        },
+        {
+            "type": "textarea",
+            "id": "hero_subheading",
+            "label": "Subheading",
+            "default": "Discover our exclusive collection and enjoy special offers."
+        },
+        {
+            "type": "text",
+            "id": "hero_button_text",
+            "label": "Button Text",
+            "default": "Shop Now"
+        },
+        {
+            "type": "url",
+            "id": "hero_button_link",
+            "label": "Button Link",
+            "default": "/collections/all"
+        },
+        {
+            "type": "number",
+            "id": "section_height",
+            "label": "Section Height (px)",
+            "default": 600
+        }
+    ],
+    "presets": [
+        {
+            "name": "Hero Section",
+            "category": "General"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,166 @@
+<style>
+.cart-page {
+    max-width: 800px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+.cart-title {
+    text-align: center;
+}
+.cart-empty-message {
+    text-align: center;
+    font-size: 1.2em;
+}
+.cart-continue-shopping {
+    text-align: center;
+    margin-top: 30px;
+}
+.cart-continue-btn {
+    background: #007bff;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+.cart-table thead tr {
+    background: #f5f5f5;
+}
+.cart-table th {
+    padding: 12px;
+}
+.cart-table th.product,
+.cart-table td.product {
+    text-align: left;
+}
+.cart-table th.quantity,
+.cart-table td.quantity {
+    text-align: center;
+}
+.cart-table th.price,
+.cart-table td.price,
+.cart-table th.total,
+.cart-table td.total {
+    text-align: right;
+}
+.cart-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+.cart-table td {
+    padding: 12px;
+}
+.cart-product-info {
+    display: flex;
+    align-items: center;
+}
+.cart-product-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 16px;
+    border-radius: 6px;
+}
+.cart-product-title {
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+.cart-product-variant {
+    font-size: 0.95em;
+    color: #666;
+}
+.cart-table tfoot td {
+    padding: 12px;
+    text-align: right;
+    font-weight: bold;
+}
+.cart-checkout {
+    text-align: right;
+    margin-top: 30px;
+}
+.cart-checkout-btn {
+    background: #28a745;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(40,167,69,0.08);
+    display: inline-block;
+}
+</style>
+
+<div class="cart-page">
+    <h1 class="cart-title">Your Shopping Cart</h1>
+    {% if cart.item_count > 0 %}
+        <form method="post" action="/cart/change">
+            <input type="hidden" name="quantity" value="0">
+            <input type="hidden" name="line" value="1">
+            <button type="submit" style="background:none;border:none;color:#dc3545;cursor:pointer;text-decoration:underline;padding:0;margin-top:10px;">Remove Item</button>
+        </form>
+    {% endif %} 
+
+    {% if cart.item_count == 0 %}
+        <p class="cart-empty-message">Your cart is currently empty.</p>
+        <div class="cart-continue-shopping">
+            <a href="{{ routes.all_products_collection_url }}" class="cart-continue-btn">Continue Shopping</a>
+        </div>
+    {% else %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th class="product">Product</th>
+                    <th class="quantity">Quantity</th>
+                    <th class="price">Price</th>
+                    <th class="total">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart.items %}
+                    <tr>
+                        <td class="product">
+                            <div class="cart-product-info">
+                                {% if item.image %}
+                                    <img
+                                        src="{{ item.image | image_url: width: 150 }}"
+                                        alt="{{ item.title }}"
+                                        width="{{ item.image.width }}"
+                                        height="{{ item.image.height }}"
+                                        class="cart-product-image"
+                                    >
+                                {% endif %}
+                                <div>
+                                    <a href="{{ item.url }}" class="cart-product-title">{{ item.product.title }}</a>
+                                    {% if item.variant.title != 'Default title' %}
+                                    <div class="cart-product-variant">{{ item.variant.title }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="quantity">{{ item.quantity }}</td>
+                        <td class="price">{{ item.price | money }}</td>
+                        <td class="total">{{ item.line_price | money }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Subtotal:</td>
+                    <td>{{ cart.total_price | money }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="cart-checkout">
+            <a 
+                
+                class="cart-checkout-btn">Checkout
+            </a>
+        </div>
+    {% endif %}
+</div>

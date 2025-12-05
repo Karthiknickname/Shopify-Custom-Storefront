@@ -1,0 +1,26 @@
+<html>
+    <head>  
+        <title>{{ page_title }}</title>
+        {{ content_for_header }} <!-- Allows Shopify to inject necessary meta tags, styles, and scripts -->
+        {% style %}
+            {{ settings.heading_font | font_face: font_display: 'swap' }}
+            {{ settings.body_font | font_face: font_display: 'swap' }}
+            :root {
+                --font-heading-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+                --font-body-family: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+            }
+        {% endstyle %}
+        <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}" type="text/css" media="all"> <!-- Link to the main theme stylesheet -->
+
+        <script src="{{ 'shopify-money.js' | asset_url }}" defer></script>
+        <script src="{{ 'theme.js' | asset_url }}" defer></script> <!-- Link to the main theme JavaScript file -->
+        <script src="{{ 'cart.js' | asset_url }}" defer></script>
+        <script src="{{ 'product-form.js' | asset_url }}" defer></script>  <!-- Link to the main theme JavaScript file -->
+    </head>
+    
+    <body>
+        {% sections 'header-group' %}
+        {{ content_for_layout }} <!-- Main content of the page will be injected here> -->
+        {% sections 'footer-group' %}
+    </body>
+</html>

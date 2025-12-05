@@ -1,0 +1,229 @@
+<style>
+.featured-collection {
+    margin: 2rem 0;
+    padding: 2rem 2rem;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.featured-collection__title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 32px;
+    color: #222;
+    justify-self: center;
+}
+
+.featured-collection__products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+</style>
+{% assign featured_collection = collections[section.settings.collection] %} 
+    {% comment %} The above line of Liquid code is used to retrieve a specific collection from the Shopify store’s available collections {% endcomment %}
+    {% comment %} The collections object in Shopify contains all the collections defined in the store. 
+    The code accesses a particular collection by using a key, which is provided by section.settings.collection. 
+    This key is typically set in the theme’s settings, allowing store administrators to choose which collection should be featured in this section. {% endcomment %}
+{% if section.settings.collection != blank and featured_collection%}
+    {% if featured_collection.products_count > 0 %}
+        
+        
+            <div class="container">
+                
+                <section class="featured-collection">
+                <h2 class="featured-collection__title" >{{ section.settings.fc_title }}</h2>
+                <div class="featured-collection__products">
+                    {% for product in featured_collection.products limit: section.settings.products_to_show %}
+                        <div class="product-card">
+                            <a href="{{ product.url }}">
+                                    {% if product.featured_image %}
+                                        <img
+                                            src="{{ product.featured_image | image_url: width: 417 }}"
+                                            alt="{{ product.title }}"
+                                            width="{{ product.featured_image.width }}"
+                                            height="{{ product.featured_image.height }}"
+                                        >
+                                    {% endif %}
+
+                                    <h2>{{ product.title }}</h2>
+                                    <p>{{ product.price | money }}</p>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            
+        </section>
+        </div>
+    {% endif %}
+{% else %}
+        {% comment %} if it is none it is going to show output as empty {% endcomment %}
+        <p>No collection found.</p> 
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const selector = '.featured-collection__products > .product-card'
+
+    function initAnimation() {
+      if (!window.gsap || !window.ScrollTrigger) {
+        return;
+      }
+
+      var cards = document.querySelectorAll(selector);
+      if (!cards.length) return;
+
+      window.featuredCollectionAnimations = window.featuredCollectionAnimations || {};
+      var existing = window.featuredCollectionAnimations[selector];
+      if (existing?.tweens?.length) {
+        existing.tweens.forEach(function(tween) {
+          tween.kill();
+        });
+      }
+      if (existing?.triggers?.length) {
+        existing.triggers.forEach(function(st) {
+          st.kill();
+        });
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.set(cards, { y: 60, opacity: 0.35 });
+
+      var tweens = [];
+      var triggers = [];
+
+      cards.forEach(function(card, index) {
+        var tween = gsap.fromTo(
+          card,
+          { y: 160, x: index % 2 === 0 ? 100 : -100, opacity: 0.35 },
+          {
+            y: 0,
+            x: 0,
+            opacity: 1,
+            ease: 'power3.out',
+            overwrite: 'auto',
+          scrollTrigger: {
+            trigger: card,
+              start: 'top 85%',
+              end: 'top 45%',
+              scrub: 0.6,
+              markers: false,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+
+        tweens.push(tween);
+        if (tween.scrollTrigger) {
+          triggers.push(tween.scrollTrigger);
+        }
+      });
+
+      window.featuredCollectionAnimations[selector] = {
+        tweens: tweens,
+        triggers: triggers
+      };
+
+      ScrollTrigger.refresh();
+    }
+
+    function loadScript(src, dataAttr, callback) {
+      var existingScript = document.querySelector('script[' + dataAttr + ']');
+      if (existingScript) {
+        if (existingScript.dataset.loaded === 'true') {
+          callback();
+        } else {
+          existingScript.addEventListener('load', callback, { once: true });
+        }
+        return;
+      }
+
+      var script = document.createElement('script');
+      script.src = src;
+      script.defer = true;
+      script.setAttribute(dataAttr, 'true');
+      script.addEventListener('load', function() {
+        script.dataset.loaded = 'true';
+        callback();
+      }, { once: true });
+      document.head.appendChild(script);
+    }
+
+    function loadGSAP(callback) {
+      if (window.gsap && window.ScrollTrigger) {
+        callback();
+        return;
+      }
+
+      var scriptsToLoad = [];
+      if (!window.gsap) {
+        scriptsToLoad.push(function(next) {
+          loadScript(
+            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+            'data-featured-collection-gsap',
+            next
+          );
+        });
+      }
+      if (!window.ScrollTrigger) {
+        scriptsToLoad.push(function(next) {
+          loadScript(
+            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',
+            'data-featured-collection-scrolltrigger',
+            next
+          );
+        });
+      }
+
+      var remaining = scriptsToLoad.length;
+      if (!remaining) {
+        callback();
+        return;
+      }
+
+      scriptsToLoad.forEach(function(loader) {
+        loader(function() {
+          remaining -= 1;
+          if (remaining === 0) {
+            callback();
+          }
+        });
+      });
+    }
+
+    loadGSAP(initAnimation);
+  });
+</script>
+
+{% schema %}
+{
+    "name": "Featured Collection",
+    "settings": [
+        {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+        },
+        {
+            "type": "number",
+            "id": "products_to_show",
+            "label": "Number of products to show",
+            "default": 4
+        },
+        {
+        "type": "text",
+        "id": "fc_title",
+        "label": "Featured Collection Title",
+        "default": "Featured Products"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Featured Collection",
+            "category": "General"
+        }
+    ]
+}
+{% endschema %}

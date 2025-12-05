@@ -1,0 +1,27 @@
+[
+    {
+    "name": "theme_info",
+    "theme_name": "custom shopify",
+    "theme_author": "Karthik",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/Shopify/Shopify-cli",
+    "theme_support_url": "https://github.com/Shopify/shopify-cli/issues"
+    },
+    {
+        "name": "Typography",
+        "settings": [
+            {
+                "type": "font_picker",
+                "id": "header_font",
+                "label": "Header Font",
+                "default": "helvetica_n4"
+            },
+            {
+                "type": "font_picker",
+                "id": "body_font",
+                "label": "Body Font",
+                "default": "helvetica_n4"
+            }
+        ]
+    }
+]

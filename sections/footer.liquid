@@ -1,0 +1,120 @@
+<style>
+.footer-section {
+    background: #f8f8f8;
+    padding: 40px 0;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+.footer-menus {
+    display: flex;
+    gap: 60px;
+}
+.footer-menu-title {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+.footer-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-link {
+    color: #333;
+    text-decoration: none;
+}
+.footer-newsletter {
+    max-width: 340px;
+}
+.footer-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.footer-newsletter-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.footer-newsletter-button {
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+
+<footer class="footer-section">
+    <div class="footer-container">
+        {% for block in section.blocks %}
+            {% case block.type %}
+                {% when 'menu' %}
+                        <div class="footer-menu">
+                        <h2>{{ block.settings.menu_title }}</h2>
+                        <ul>
+                            {% for link in linklists[block.settings.menu_links].links %}
+                                <li>
+                                    <a href="{{ link.url }}">{{ link.title }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                </div>
+                {% when 'newsletter' %}
+                <div class="footer-newsletter">
+                    <h2>Newsletter</h2>
+                    {% form 'contact' %}
+                        <input type="hidden" name="form_type" value="customer">
+                        <input type="hidden" name="utf8" value="✓">
+                        <input type="email" name="contact[email]" placeholder="Your email address" required class="footer-newsletter-input">
+                        <button type="submit" class="footer-newsletter-button">Subscribe</button>
+                    {% endform %}
+                </div>
+            {% endcase %}
+        {% endfor %}
+    </div>
+</footer>
+
+{% schema %}
+{
+    "name": "Footer",
+    "tag": "section",
+    "blocks": [
+        {
+            "type": "menu",
+            "name": "Footer Menu",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "menu_title",
+                    "label": "Menu Title",
+                    "default": "Quick Links"
+                },
+                {
+                    "type": "link_list",
+                    "id": "menu_links",
+                    "label": "Menu Links"
+                }
+            ]
+        },
+        {
+            "type": "newsletter",
+            "name": "Newsletter Signup",
+            "settings": []
+        }
+    ],
+    "presets": [
+        {
+            "name": "Footer"
+        }
+    ]
+}
+{% endschema %}

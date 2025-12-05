@@ -1,0 +1,126 @@
+<style>
+    sidebar-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 100vw;
+        z-index: 2000;
+        pointer-events: none;
+    }
+
+    sidebar-drawer .sidebar-drawer-wrapper {
+        height: 100%;
+        width: 100%;
+        position: relative;
+        pointer-events: none;
+    }
+
+    sidebar-drawer .sidebar-backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+    sidebar-drawer .sidebar-drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 550px;
+        height: 100%;
+        background: #fff;
+        box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        pointer-events: auto;
+        overflow-y: auto;
+    }
+
+    sidebar-drawer.open {
+        pointer-events: auto;
+    }
+    sidebar-drawer.open .sidebar-backdrop {
+        opacity: 1;
+    }
+    sidebar-drawer.open .sidebar-drawer {
+        transform: translateX(0);
+    }
+    .drawer-content {
+    position: relative;
+    padding: 2rem;
+    }
+
+    .drawer-close-btn {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-size: 2rem;
+        font-weight: 600;
+        background: none;
+        border: none;
+        cursor: pointer;
+        line-height: 1;
+        color: #333;
+        transition: opacity 0.2s ease;
+    }
+
+    #cart-total {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-top: 2px solid #e5e7eb;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .drawer-close-btn:hover {
+        opacity: 0.6;
+    }
+</style>
+
+<sidebar-drawer id="SidebarDrawer">
+    <side-cart id="sidecart">
+
+        <div class="drawer-content">
+
+            <!-- Close Button -->
+            <button class="drawer-close-btn" id="close-sidebar-btn">×</button>
+
+            <h2>{{ 'cart.title' | t }}</h2>
+
+            <div id="cart-items">
+                {% for item in cart.items %}
+                    {% render 'side-cart-item' item: item, liquid:true %}
+                {% endfor %}
+            </div>
+
+            <div id="cart-total">
+                <div></div>
+                <div>Total:</div>
+                <div>{{ cart.total_price | money }}</div>
+            </div>
+
+            <!-- MUST BE INSIDE drawer-content -->
+            <template id="side-cart-item">
+                {% render 'side-cart-item', liquid:false %}
+            </template>
+
+        </div>
+
+    </side-cart>
+</sidebar-drawer>
+
+
+{% schema %}
+{
+    "name": "Sidebar Drawer"
+}
+
+{% endschema %}

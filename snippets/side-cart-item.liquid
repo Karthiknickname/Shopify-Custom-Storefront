@@ -1,0 +1,172 @@
+{% liquid
+  if liquid
+        assign key = item.key
+        assign url = item.url
+        assign image_url = item.image | img_url: 'medium'
+        assign title = item.product.title
+        if item.variant.title != 'Default Title'
+            assign variant_title = item.variant.title   
+        endif
+        assign price = item.final_line_price | money
+        assign quantity = item.quantity
+        assign variant_id = item.variant.id
+   else 
+        assign image_url = '$$IMAGE_URL$$'
+        assign title = '$$ITEM_TITLE$$'
+        assign variant_title = '$$ITEM_VARIANT_TITLE$$'   
+        assign price = '$$ITEM_PRICE$$'
+        assign quantity = '$$ITEM_QUANTITY$$'
+        assign variant_id = ''
+  endif
+%}
+
+<side-cart-item
+    variant-id="{{ variant_id }}"
+    item-count="{{ quantity }}"
+    class="side-cart-item">
+    <div class="side-cart-item__image">
+        <img 
+            src="{{ image_url }}" 
+            alt="$$IMAGE_ALT$$"
+            width="80"
+            height="80"
+        >
+    </div>
+
+    <div class="side-cart-item__details">
+
+        <div class="side-cart-item__title">
+            {{ title }}
+        </div>
+
+        {% if variant_title %}
+            <div class="side-cart-item__variant">
+                {{ variant_title }}
+            </div>
+        {% endif %}
+
+        <div class="side-cart-item__price-row">
+            <span class="side-cart-item__qty-price">
+                {{ price }}
+            </span>
+
+            <button 
+                class="side-cart-item__remove-btn cart-item-delete"
+                aria-label="Remove item"
+            >
+            🗑️
+            </button>
+        </div>
+
+        <div class="side-cart-item__qty-controls">
+
+            <button 
+                class="qty-btn cart-item-qty-minus" 
+                data-action="decrease"
+            >
+                −
+            </button>
+
+            <span class="qty-display">{{ quantity }}</span>
+
+            <button 
+                class="qty-btn cart-item-qty-plus" 
+                data-action="increase"
+            >
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+</side-cart-item>
+
+
+
+<style>
+.side-cart-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 1rem;
+}
+
+.side-cart-item__image img {
+    border-radius: 8px;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.side-cart-item__details {
+    flex: 1;
+}
+
+.side-cart-item__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #111;
+}
+
+.side-cart-item__variant {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.side-cart-item__price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.side-cart-item__qty-price {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.side-cart-item__remove-btn {
+    border: none;
+    background: none;
+    color: #777;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.side-cart-item__remove-btn:hover {
+    color: #d00;
+}
+
+/* Quantity Controls */
+.side-cart-item__qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qty-btn:hover {
+    background: #e5e7eb;
+}
+
+.qty-display {
+    font-size: 1rem;
+    font-weight: 600;
+}
+</style>
